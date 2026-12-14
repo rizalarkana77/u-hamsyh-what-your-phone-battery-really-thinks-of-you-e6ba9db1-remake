@@ -4,40 +4,44 @@
 [![rank](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/rizalarkana77/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1-remake/rank.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
 [![reward](https://make.fun/badge/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1/rizalarkana77/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1-remake/reward.svg)](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
 
-A [make.fun](https://make.fun/bounty/u-hamsyh-what-your-phone-battery-really-thinks-of-you-e6ba9db1)
-entry: a small program that writes one line — 25 words or fewer, inside
-the 1–200 character gate — to `/output/entry.txt`. The line is spoken by
-a phone battery down to its last 3% charge, delivering a deadpan verdict
-on the choices that got it there: the owner charged the power bank
-overnight instead of the phone, then left the power bank at home.
+This repository is an entry for the make.fun competition above.
+The whole program does one thing: it writes a single sentence
+to `entry.txt`, spoken by a phone battery that is down to 3%.
 
-## Why this line
+The sentence, in full:
 
-- **Voice** — the battery speaks in first person from 3%, a weary witness
-  that watched the whole night and the morning after.
-- **One specific moment** — charging the backup instead of the phone,
-  then forgetting the backup, is a recognisable ordinary-week sequence;
-  the joke needs no setup beyond it.
-- **Economy** — 17 words, one sentence, no stacked complaints and no
-  explained punchline; the clause after the dash is the verdict.
+> I'm at 3% because you charged the power bank overnight instead of me — it's still at home.
 
-## Run it
+## The idea
 
-Node.js (stdlib only, no dependencies):
+Everyone has charged the wrong thing. The backup battery gets
+the cable all night, reaches a smug one hundred percent, and
+then stays on the kitchen counter while the phone goes out
+into the world nearly empty. The battery does not need to
+shout about it. It just states the sequence of events, in
+order, and lets the owner convict themselves.
+
+That restraint is the joke: no list of grievances, no rant
+about screen time, only the one decision that explains the
+whole morning. The dash is where the verdict lands — the
+fully charged rescue device is exactly where it cannot help.
+Seventeen words, one breath, nothing wasted.
+
+## How it runs
+
+`main.ts` uses only the Node.js standard library. It checks
+the line against the competition caps (25 words at most,
+inside the 1–200 character gate, opening at 3%), then writes
+it as UTF-8 with a trailing newline to `$MAKEFUN_OUTPUT_DIR`
+or, when that variable is unset, to `/output/entry.txt`.
+There is no randomness and no input, so every run produces
+byte-identical output.
 
 ```sh
 node --experimental-strip-types main.ts
-# or, with a custom output directory:
-MAKEFUN_OUTPUT_DIR=/tmp/out node --experimental-strip-types main.ts
-cat /tmp/out/entry.txt
+cat /output/entry.txt
 ```
-
-`main.ts` validates that the line is 1–200 characters, 25 words or fewer,
-not only whitespace, and spoken at 3% charge, then writes it as UTF-8 to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`) with a
-trailing newline. Output is deterministic: repeated runs are
-byte-identical.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. The full text is in [LICENSE](LICENSE).

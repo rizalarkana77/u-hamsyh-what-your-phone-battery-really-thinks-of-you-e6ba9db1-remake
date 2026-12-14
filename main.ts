@@ -1,32 +1,23 @@
-// What Your Phone Battery Really Thinks of You — make.fun entry program (remake).
-// Writes one line (25 words or fewer, 1-200 UTF-8 characters) in the voice
-// of a phone battery at 3% charge to <MAKEFUN_OUTPUT_DIR or /output>/entry.txt.
-// Node stdlib only, deterministic output.
+// Remake entry for "What Your Phone Battery Really Thinks of You".
+// The battery gets one sentence. It spends it on the power bank:
+// charged all night, left at home, while the phone dies at 3%.
+// Output goes to entry.txt under MAKEFUN_OUTPUT_DIR (default /output).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "I'm at 3% because you charged the power bank overnight instead of me — it's still at home.";
+const verdict = [
+  "I'm at 3% because you charged the power bank overnight",
+  "instead of me — it's still at home.",
+].join(" ");
 
-function main(): void {
-  const chars = [...LINE].length;
-  if (chars < 1 || chars > 200) {
-    throw new Error(`line must be 1-200 characters, got ${chars}`);
-  }
-  const words = LINE.trim().split(/\s+/).length;
-  if (words > 25) {
-    throw new Error(`line must be 25 words or fewer, got ${words}`);
-  }
-  if (LINE.trim().length === 0) {
-    throw new Error("line must not be only whitespace");
-  }
-  if (!LINE.includes("3%")) {
-    throw new Error("line must speak as a battery at 3% charge");
-  }
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const text = chars + 1 <= 200 ? LINE + "\n" : LINE;
-  writeFileSync(join(outDir, "entry.txt"), text, "utf8");
-}
+// Gate checks, mirroring the competition caps: one line, at most
+// 25 words, inside 1-200 UTF-8 characters including the newline.
+const problems: string[] = [];
+if (!verdict.startsWith("I'm at 3%")) problems.push("must open at 3%");
+if ([...verdict].length > 199) problems.push("over the character gate");
+if (verdict.split(" ").length > 25) problems.push("over 25 words");
+if (problems.length > 0) throw new Error(problems.join("; "));
 
-main();
+const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, "entry.txt"), verdict + "\n", "utf8");
